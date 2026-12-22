@@ -26,6 +26,18 @@
 
     <label for="student">학생 이름</label>
     <input id="student" type="text" placeholder="예: 민준" autocomplete="off">
+<button id="pick-contact" type="button">학부모 연락처 선택</button>
+
+<label for="parent-phone">받는 번호</label>
+<input id="parent-phone" type="tel" inputmode="tel"
+       placeholder="연락처에서 선택하거나 직접 입력" autocomplete="off">
+
+<div id="phone-options" hidden>
+  <label for="phone-choice">문자를 보낼 번호 선택</label>
+  <select id="phone-choice"></select>
+</div>
+
+<p id="contact-status" role="status"></p>
 
     <fieldset>
       <legend>오늘 안내할 항목</legend>
