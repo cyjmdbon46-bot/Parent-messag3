@@ -151,7 +151,7 @@
         ...selectedItems.map(item => `· ${item.value}`)
       ];
 
-      if (음표) lines.push(`· ${note}`);
+      if (note) lines.push(`· ${note}`);
       if (closingLine) lines.push('', closingLine);
 
       message.value = lines.join('\n');
