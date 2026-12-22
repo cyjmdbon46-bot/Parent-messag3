@@ -107,7 +107,7 @@
       </label>
       <label>
         <input type="checkbox" value="완공때 부족한 부분을 마무리 하도록 원에서도 신경쓰겠습니다.">
-        완공때 부족한 부분을 마무리 하도록 원에서도 신경쓰겠습니다.
+        완공 때 부족한 부분을 마무리 하도록 원에서도 신경쓰겠습니다.
       </label>
     </fieldset>
 
@@ -169,7 +169,7 @@
           ...noticeItems.map(item => `· ${item}`)
         ];
 
-        if (음표) lines.push(`· ${note}`);
+        if (note) lines.push(`· ${note}`);
         if (closingItems.length > 0) lines.push('', ...closingItems);
 
         message.value = lines.join('\n');
