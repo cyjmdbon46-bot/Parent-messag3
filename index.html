@@ -6,38 +6,34 @@
   <title>학부모 수업 안내</title>
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       background: #f1faf8;
       color: #173832;
       font: 16px/1.6 system-ui, sans-serif;
     }
-
-    main {
-      max-width: 560px;
-      margin: auto;
-      padding: 22px;
-    }
-
-    h1 { margin-bottom: 4px; font-size: 25px; }
+    main { max-width: 560px; margin: auto; padding: 22px; }
+    h1 { margin: 0 0 4px; font-size: 25px; }
     .academy { margin: 0 0 22px; color: #435e58; }
-    label, legend { font-weight: bold; }
-
+    label, legend { font-weight: 700; }
     fieldset {
       margin: 16px 0;
+      padding: 8px 12px;
       border: 1px solid #a5c4be;
       border-radius: 10px;
     }
-
     fieldset label {
-      display: block;
-      padding: 8px 0;
-      font-weight: normal;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 0;
+      font-weight: 400;
     }
-
-    input[type="checkbox"] { accent-color: #17685b; }
-
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      margin: 0;
+      accent-color: #17685b;
+    }
     input[type="text"], input[type="tel"], select, textarea, button {
       display: block;
       width: 100%;
@@ -47,28 +43,17 @@
       border-radius: 8px;
       font: inherit;
     }
-
     textarea { resize: vertical; }
-
     button {
       background: #17685b;
       color: white;
-      border: 1px solid #17685b;
+      border-color: #17685b;
       cursor: pointer;
     }
-
-    button.secondary {
-      background: white;
-      color: #17685b;
-    }
-
-    :focus-visible {
-      outline: 3px solid #17685b;
-      outline-offset: 2px;
-    }
-
+    button.secondary { background: white; color: #17685b; }
+    :focus-visible { outline: 3px solid #17685b; outline-offset: 2px; }
     .status { margin: 4px 0 14px; }
-    .status:empty { display: none; }
+    .status:empty { margin: 0; }
   </style>
 </head>
 <body>
@@ -79,9 +64,7 @@
     <label for="student">학생 이름</label>
     <input id="student" type="text" placeholder="예: 민준" autocomplete="off">
 
-    <button id="pick-contact" class="secondary" type="button">
-      학부모 연락처 선택
-    </button>
+    <button id="pick-contact" class="secondary" type="button">학부모 연락처 선택</button>
 
     <label for="parent-phone">받는 번호</label>
     <input id="parent-phone" type="tel" inputmode="tel" autocomplete="off"
@@ -93,164 +76,197 @@
     </div>
     <p id="contact-status" class="status" role="status"></p>
 
-    <fieldset>
+    <fieldset id="notice-items">
       <legend>오늘 안내할 항목</legend>
-      <label><input type="checkbox" value="독해 과제(복습책) 미수행"> 독해 과제(복습책) 미수행</label>
-      <label><input type="checkbox" value="독해 과제(본교재) 미수행"> 독해 과제(본교재) 미수행</label>
-      <label><input type="checkbox" value="문법 과제 미수행"> 문법 과제 미수행</label>
-      <label><input type="checkbox" value="듣기 과제 미수행"> 듣기 과제 미수행</label>
+      <label><input type="checkbox" value="독해 과제(복습책) 미흡"> 독해 과제(복습책) 미흡</label>
+      <label><input type="checkbox" value="독해 과제(본교재) 미흡"> 독해 과제(본교재) 미흡</label>
+      <label><input type="checkbox" value="문법 과제 미흡"> 문법 과제 미흡</label>
+      <label><input type="checkbox" value="듣기 과제 미흡"> 듣기 과제 미흡</label>
       <label><input type="checkbox" value="교재 미지참"> 교재 미지참</label>
-      <label><input type="checkbox" value="지각"> 지각</label>
+      <label><input id="late-5" type="checkbox" value="지각(5분)"> 지각(5분)</label>
+      <label><input id="late-10" type="checkbox" value="지각(10분)"> 지각(10분)</label>
+      <label><input type="checkbox" value="데일리테스트 재시험 미수행"> 데일리테스트 재시험 미수행</label>
     </fieldset>
 
     <label for="details">추가 내용 (선택)</label>
-    <input id="details" type="text" placeholder="예: 수업 시작 10분 후 도착">
+    <input id="details" type="text" placeholder="예: 문법 교재 미지참">
 
-    <label for="closing">마지막 한 줄</label>
-    <textarea id="closing" rows="3">다음 수업을 잘 준비할 수 있도록 가정에서도 따뜻하게 격려해 주시면 감사하겠습니다.</textarea>
+    <fieldset id="closing-items">
+      <legend>마지막 안내 문구 (복수 선택 가능)</legend>
+      <label>
+        <input type="checkbox" value="다음 시간에 교재를 빠뜨리지 않고 모두 챙겨오도록 지도 부탁드립니다.">
+        다음 시간에 교재를 빠뜨리지 않고 모두 챙겨오도록 지도 부탁드립니다.
+      </label>
+      <label>
+        <input type="checkbox" value="적어도 내일까지 마무리 못한 과제를 마무리하여 다음시간에 검사받도록 격려 부탁드립니다.">
+        적어도 내일까지 마무리 못한 과제를 마무리하여 다음시간에 검사받도록 격려 부탁드립니다.
+      </label>
+      <label>
+        <input type="checkbox" value="적어도 내일까지 마무리 못한 재시험을 다 마무리 지을 수 있도록 격려 부탁드립니다.">
+        적어도 내일까지 마무리 못한 재시험을 다 마무리 지을 수 있도록 격려 부탁드립니다.
+      </label>
+      <label>
+        <input type="checkbox" value="완공때 부족한 부분을 마무리 하도록 원에서도 신경쓰겠습니다.">
+        완공때 부족한 부분을 마무리 하도록 원에서도 신경쓰겠습니다.
+      </label>
+    </fieldset>
 
     <button id="preview" class="secondary" type="button">문자 만들기</button>
 
     <label for="message">문자 미리보기</label>
-    <textarea id="message" rows="9" readonly></textarea>
+    <textarea id="message" rows="10" readonly></textarea>
 
     <button id="open-sms" type="button">문자 앱에서 열기</button>
     <button id="copy" class="secondary" type="button">문자 복사</button>
-    <p id="status" class="status" role="status"></p>
+    <p id="message-status" class="status" role="status"></p>
   </main>
 
   <script>
-    const student = document.getElementById('student');
-    const parentPhone = document.getElementById('parent-phone');
-    const phoneOptions = document.getElementById('phone-options');
-    const phoneChoice = document.getElementById('phone-choice');
-    const contactStatus = document.getElementById('contact-status');
-    const details = document.getElementById('details');
-    const closing = document.getElementById('closing');
-    const message = document.getElementById('message');
-    const status = document.getElementById('status');
+    (() => {
+      const student = document.getElementById('student');
+      const parentPhone = document.getElementById('parent-phone');
+      const phoneOptions = document.getElementById('phone-options');
+      const phoneChoice = document.getElementById('phone-choice');
+      const contactStatus = document.getElementById('contact-status');
+      const details = document.getElementById('details');
+      const message = document.getElementById('message');
+      const messageStatus = document.getElementById('message-status');
+      const lateFive = document.getElementById('late-5');
+      const lateTen = document.getElementById('late-10');
 
-    function buildMessage() {
-      const studentName = student.value.trim();
-      const selectedItems = [...document.querySelectorAll('fieldset input:checked')];
-      const note = details.value.trim();
-      const closingLine = closing.value.trim();
+      lateFive.addEventListener('change', () => {
+        if (lateFive.checked) lateTen.checked = false;
+      });
 
-      if (!studentName || selectedItems.length === 0) {
-        message.value = '';
-        status.textContent = !studentName
-          ? '학생 이름을 입력해 주세요.'
-          : '안내할 항목을 하나 이상 선택해 주세요.';
-        return false;
+      lateTen.addEventListener('change', () => {
+        if (lateTen.checked) lateFive.checked = false;
+      });
+
+      function checkedValues(groupId) {
+        return [...document.querySelectorAll(`#${groupId} input:checked`)]
+          .map(input => input.value);
       }
 
-      const lines = [
-        '안녕하세요, 정이조 영어학원 목동본원입니다.',
-        `오늘 ${studentName} 학생의 수업 관련 사항을 안내드립니다.`,
-        '',
-        ...selectedItems.map(item => `· ${item.value}`)
-      ];
+      function buildMessage() {
+        const studentName = student.value.trim();
+        const noticeItems = checkedValues('notice-items');
+        const closingItems = checkedValues('closing-items');
+        const note = details.value.trim();
 
-      if (note) lines.push(`· ${note}`);
-      if (closingLine) lines.push('', closingLine);
+        if (!studentName || noticeItems.length === 0) {
+          message.value = '';
+          const instruction = !studentName
+            ? '학생 이름을 입력해 주세요.'
+            : '안내할 항목을 하나 이상 선택해 주세요.';
+          messageStatus.textContent = instruction;
+          return false;
+        }
 
-      message.value = lines.join('\n');
-      status.textContent = '';
-      return true;
-    }
-
-    document.getElementById('pick-contact').addEventListener('click', async () => {
-      if (typeof navigator.contacts?.select !== 'function') {
-        contactStatus.textContent =
-          '연락처 선택을 사용할 수 없어요. 받는 번호를 직접 입력해 주세요.';
-        parentPhone.focus();
-        return;
-      }
-
-      try {
-        const [contact] = await navigator.contacts.select(
-          ['name', 'tel'],
-          { multiple: false }
-        );
-
-        if (!contact) return;
-
-        const numbers = [
-          ...new Set((contact.tel ?? []).map(number => number.trim()).filter(Boolean))
+        const lines = [
+          '안녕하세요, 정이조 영어학원입니다.',
+          `오늘 ${studentName} 학생의 학습 관련 사항을 안내드립니다.`,
+          '',
+          ...noticeItems.map(item => `· ${item}`)
         ];
-        const contactName = contact.name?.[0] || '선택한 연락처';
 
-        parentPhone.value = '';
-        phoneChoice.replaceChildren();
-        phoneOptions.hidden = true;
+        if (음표) lines.push(`· ${note}`);
+        if (closingItems.length > 0) lines.push('', ...closingItems);
 
-        if (numbers.length === 0) {
-          contactStatus.textContent =
-            `${contactName}에 전화번호가 없어요. 번호를 직접 입력해 주세요.`;
+        message.value = lines.join('\n');
+        messageStatus.textContent = '';
+        return true;
+      }
+
+      document.getElementById('pick-contact').addEventListener('click', async () => {
+        if (typeof navigator.contacts?.select !== 'function') {
+          contactStatus.textContent = '이 브라우저에서는 받는 번호를 직접 입력해 주세요.';
           parentPhone.focus();
           return;
         }
 
-        if (numbers.length === 1) {
-          parentPhone.value = numbers[0];
-          contactStatus.textContent = `선택한 연락처 · ${contactName}`;
+        try {
+          const [contact] = await navigator.contacts.select(
+            ['name', 'tel'],
+            { multiple: false }
+          );
+          if (!contact) return;
+
+          const numbers = [...new Set(
+            (contact.tel ?? []).map(number => number.trim()).filter(Boolean)
+          )];
+          const contactName = contact.name?.[0] || '선택한 연락처';
+
+          parentPhone.value = '';
+          phoneChoice.replaceChildren();
+          phoneOptions.hidden = true;
+
+          if (numbers.length === 0) {
+            contactStatus.textContent = `${contactName}에 전화번호가 없어요. 번호를 직접 입력해 주세요.`;
+            parentPhone.focus();
+            return;
+          }
+
+          if (numbers.length === 1) {
+            parentPhone.value = numbers[0];
+            contactStatus.textContent = `선택한 연락처 · ${contactName}`;
+            return;
+          }
+
+          phoneChoice.add(new Option('번호를 선택해 주세요', ''));
+          numbers.forEach(number => phoneChoice.add(new Option(number, number)));
+          phoneOptions.hidden = false;
+          contactStatus.textContent = `${contactName}에 번호가 여러 개 있어요. 보낼 번호를 골라 주세요.`;
+          phoneChoice.focus();
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          contactStatus.textContent = '연락처를 열 수 없어요. 받는 번호를 직접 입력해 주세요.';
+          parentPhone.focus();
+        }
+      });
+
+      phoneChoice.addEventListener('change', () => {
+        parentPhone.value = phoneChoice.value;
+      });
+
+      parentPhone.addEventListener('input', () => {
+        phoneOptions.hidden = true;
+        contactStatus.textContent = '';
+      });
+
+      document.getElementById('preview').addEventListener('click', () => {
+        if (buildMessage()) {
+          messageStatus.textContent = '미리보기에서 문자 내용을 확인해 주세요.';
+          message.scrollIntoView({ block: 'nearest' });
+        }
+      });
+
+      document.getElementById('open-sms').addEventListener('click', () => {
+        if (!buildMessage()) return;
+
+        const number = parentPhone.value.trim().replace(/[\s().-]/g, '');
+        if (!/^\+?[0-9]{7,15}$/.test(number)) {
+          messageStatus.textContent = '문자를 받을 번호를 선택하거나 올바르게 입력해 주세요.';
+          (phoneOptions.hidden ? parentPhone : phoneChoice).focus();
           return;
         }
 
-        phoneChoice.add(new Option('번호를 선택해 주세요', ''));
-        numbers.forEach(number => phoneChoice.add(new Option(number, number)));
-        phoneOptions.hidden = false;
-        contactStatus.textContent =
-          `${contactName}에 번호가 여러 개 있어요. 보낼 번호를 골라 주세요.`;
-        phoneChoice.focus();
-      } catch (error) {
-        if (error.name === 'AbortError') return;
+        messageStatus.textContent = '문자 앱에서 받는 번호와 내용을 확인해 주세요.';
+        window.location.href = `sms:${number}?body=${encodeURIComponent(message.value)}`;
+      });
 
-        contactStatus.textContent =
-          '연락처를 열 수 없어요. 받는 번호를 직접 입력해 주세요.';
-        parentPhone.focus();
-      }
-    });
+      document.getElementById('copy').addEventListener('click', async () => {
+        if (!buildMessage()) return;
 
-    phoneChoice.addEventListener('change', () => {
-      parentPhone.value = phoneChoice.value;
-    });
-
-    parentPhone.addEventListener('input', () => {
-      phoneOptions.hidden = true;
-      contactStatus.textContent = '';
-    });
-
-    document.getElementById('preview').addEventListener('click', () => {
-      if (buildMessage()) status.textContent = '미리보기에서 문자 내용을 확인해 주세요.';
-    });
-
-    document.getElementById('open-sms').addEventListener('click', () => {
-      if (!buildMessage()) return;
-
-      const number = parentPhone.value.trim().replace(/[\s().-]/g, '');
-      if (!/^\+?[0-9]{7,15}$/.test(number)) {
-        status.textContent = '문자를 받을 번호를 선택하거나 올바르게 입력해 주세요.';
-        (phoneOptions.hidden ? parentPhone : phoneChoice).focus();
-        return;
-      }
-
-      status.textContent = '문자 앱에서 받는 번호와 내용을 확인해 주세요.';
-      window.location.href = `sms:${number}?body=${encodeURIComponent(message.value)}`;
-    });
-
-    document.getElementById('copy').addEventListener('click', async () => {
-      if (!buildMessage()) return;
-
-      try {
-        await navigator.clipboard.writeText(message.value);
-        status.textContent = '복사했습니다. 문자 앱에 붙여넣으세요.';
-      } catch {
-        message.focus();
-        message.select();
-        status.textContent = '미리보기의 문구를 길게 눌러 복사해 주세요.';
-      }
-    });
+        try {
+          await navigator.clipboard.writeText(message.value);
+          messageStatus.textContent = '복사했습니다. 문자 앱에 붙여넣으세요.';
+        } catch {
+          message.focus();
+          message.select();
+          messageStatus.textContent = '미리보기의 문구를 길게 눌러 복사해 주세요.';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
